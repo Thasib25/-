@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -22,7 +22,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+            sans: ['"Noto Sans Bengali"', '"Hind Siliguri"', '"Inter"', 'sans-serif'],
           },
           colors: {
             brand: {
@@ -48,7 +48,8 @@
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: none;
     }
     .tab-panel { display: none; animation: fadeIn 0.2s ease-out; }
@@ -126,10 +127,10 @@
       </nav>
 
       <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
-        <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900">
-          <div class="text-xs text-teal-700 dark:text-teal-300 font-medium">আজকের তারিখ</div>
-          <div id="sidebarBanglaDate" class="text-sm font-bold text-teal-900 dark:text-teal-100 mt-0.5">—</div>
-          <div id="sidebarEngDate" class="text-xs text-slate-500 dark:text-slate-400 font-mono">—</div>
+        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+          <div class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">আজকের বাংলা ও ইংরেজি তারিখ</div>
+          <div id="sidebarBanglaDate" class="text-[15px] font-bold text-emerald-950 dark:text-emerald-100 mt-1 leading-snug">—</div>
+          <div id="sidebarEngDate" class="text-xs text-slate-600 dark:text-slate-300 font-mono font-semibold mt-0.5">—</div>
         </div>
         <button type="button" id="desktopThemeToggle" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <i data-lucide="moon" class="w-4 h-4"></i>
@@ -149,7 +150,7 @@
             <div>
               <h1 class="text-base font-bold text-emerald-700 dark:text-emerald-400 leading-tight">ট্যালি বন্ধু</h1>
               <div class="text-[10px] font-semibold text-amber-600 dark:text-amber-400 leading-none">হিসাব রাখুন, সাশ্রয়ী হোন, ক্যারিয়ার গড়ুন</div>
-              <span id="mobileTopDate" class="text-[10px] text-slate-500 dark:text-slate-400"></span>
+              <span id="mobileTopDate" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300"></span>
             </div>
           </div>
 
@@ -185,8 +186,8 @@
           <div class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white rounded-2xl p-4 sm:p-5 shadow-md">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-1 rounded-full text-xs font-medium mb-1.5">
-                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                <div class="inline-flex items-center gap-2 bg-white text-emerald-900 px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-bold shadow-sm mb-2">
+                  <i data-lucide="calendar" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                   <span id="selectedBanglaDate">—</span>
                 </div>
                 <h3 id="selectedEngDate" class="text-xl sm:text-2xl font-bold leading-tight">—</h3>
@@ -1319,7 +1320,8 @@
         if (candidates[i].dt <= curDate) chosen = candidates[i];
       }
       const diffDays = Math.floor((curDate - chosen.dt) / (1000 * 60 * 60 * 24)) + 1;
-      return `${toBn(diffDays)} ${BN_MONTHS[chosen.idx]}, ${toBn(bnYear)} বঙ্গাব্দ`;
+      const BN_SEASONS = ['গ্রীষ্ম', 'গ্রীষ্ম', 'বর্ষা', 'বর্ষা', 'শরৎ', 'শরৎ', 'হেমন্ত', 'হেমন্ত', 'শীত', 'শীত', 'বসন্ত', 'বসন্ত'];
+      return `${toBn(diffDays)} ${BN_MONTHS[chosen.idx]}, ${toBn(bnYear)} বঙ্গাব্দ (${BN_SEASONS[chosen.idx]})`;
     }
 
     function getFormattedEngDateWithDMY(dateISO) {
